@@ -1,0 +1,39 @@
+{
+  "part_name": "control_knob",
+  "units": "mm",
+  "description": "Knurled press-fit control knob for a D-shaft, reverse-engineered from control_knob.3mf. The knurled wall is extended past the shaft boss to form a cup (collar); the central boss and D-bore stay untouched.",
+  "frame": "z=0 at the front (grip) face, +z toward the shaft/boss side",
+
+  "outer_diameter": 24.0,
+  "flute_count": 16,
+  "flute_depth": 0.55,
+  "flute_cutter_radius": 0.8,
+
+  "front_chamfer_height": 0.6,
+  "front_chamfer_radial": 0.4,
+  "flute_start_step": 0.05,
+
+  "body_height": 9.8,
+  "wall_extra": 0.0,
+
+  "cup_extension_above_boss": 5.0,
+  "cup_inner_diameter": 20.0,
+
+  "boss_diameter": 13.92,
+  "boss_height": 3.2,
+
+  "bore_diameter": 6.2,
+  "bore_flat_offset": 1.6,
+  "bore_depth": 10.01,
+  "bore_entry_chamfer_height": 0.65,
+  "bore_entry_chamfer_radius": 3.437,
+  "bore_flat_entry_chamfer": true,
+
+  "indicator_notch": true,
+  "notch_width": 1.3,
+  "notch_depth": 0.63,
+  "notch_inner_x": 5.76,
+
+  "facet_linear_deflection": 0.02,
+  "facet_angular_deflection": 0.1
+}

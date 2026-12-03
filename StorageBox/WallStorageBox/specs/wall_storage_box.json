@@ -1,0 +1,123 @@
+{
+  "project": "WallStorageBox",
+  "part_name": "wall_storage_box",
+  "units": "mm",
+  "description": "Open-top wall-mounted storage box with a sloped front rim, rounded outer corners, two M4 keyhole mounts and two removable divider slots.",
+  "coordinate_system": {
+    "origin": "front-left-bottom corner",
+    "x_axis": "width, left to right",
+    "y_axis": "depth, front opening (y=0) to wall side (y=outer_depth)",
+    "z_axis": "height, bottom face (z=0) upward"
+  },
+  "parameters": {
+    "outer_width": 160.0,
+    "outer_depth": 90.0,
+    "back_height": 75.0,
+    "front_height": 45.0,
+    "wall_thickness": 2.4,
+    "bottom_thickness": 3.0,
+    "corner_radius": 12.0,
+    "divider_positions_ratio": [0.3333, 0.6667],
+    "divider_thickness": 2.2,
+    "groove_width": 2.6,
+    "groove_depth": 1.2,
+    "divider_side_clearance": 0.2,
+    "divider_top_clearance": 1.2,
+    "keyhole_spacing": 110.0,
+    "keyhole_entry_diameter": 9.0,
+    "keyhole_slot_width": 4.6,
+    "keyhole_entry_z": 45.0,
+    "keyhole_travel": 16.0,
+    "keyhole_pad_width": 26.0,
+    "keyhole_pad_height": 31.0,
+    "keyhole_pad_thickness": 3.0
+  },
+  "lattice": {
+    "enabled": true,
+    "hex_across_flats": 9.0,
+    "web": 4.0,
+    "border": 10.0,
+    "front_z_min": 13.0,
+    "front_z_max": 35.0,
+    "side_y_min": 22.0,
+    "side_y_max": 74.0,
+    "side_z_min": 13.0,
+    "side_z_max": 35.0,
+    "divider_y_min": 12.0,
+    "divider_y_max": 76.0,
+    "divider_z_min": 12.0,
+    "divider_z_max": 34.0,
+    "floor": {
+      "enabled": true,
+      "hex_across_flats": 12.0,
+      "web": 4.0,
+      "border": 12.0,
+      "depth": 1.2
+    }
+  },
+  "bounding_box_mm": {
+    "length_x": 160.0,
+    "width_y": 90.0,
+    "height_z": 75.0
+  },
+  "features": [
+    {
+      "id": "shell",
+      "type": "open_top_shell",
+      "wall_thickness": 2.4,
+      "bottom_thickness": 3.0,
+      "front_height": 45.0,
+      "back_height": 75.0,
+      "corner_radius": 12.0
+    },
+    {
+      "id": "keyhole_mounts",
+      "type": "keyhole_slot",
+      "count": 2,
+      "screw": "M4 pan head (head diameter <= 8.5 mm)",
+      "spacing": 110.0,
+      "entry_diameter": 9.0,
+      "slot_width": 4.6,
+      "entry_z": 45.0,
+      "travel": 16.0,
+      "reinforcement_pad": {
+        "width": 26.0,
+        "height": 31.0,
+        "thickness": 3.0
+      }
+    },
+    {
+      "id": "divider_slots",
+      "type": "vertical_groove",
+      "count": 4,
+      "positions_x_ratio": [0.3333, 0.6667],
+      "groove_width": 2.6,
+      "groove_depth": 1.2
+    },
+    {
+      "id": "divider",
+      "type": "removable_plate",
+      "count": 2,
+      "thickness": 2.2,
+      "side_engagement": 1.0,
+      "top_clearance": 1.2
+    }
+  ],
+  "print": {
+    "nozzle_mm": 0.4,
+    "perimeters": 3,
+    "layer_height_mm": 0.2,
+    "infill_percent": 15,
+    "supports": false,
+    "box_orientation": "upright on its bottom face",
+    "divider_orientation": "flat on its large face"
+  },
+  "export": {
+    "step": true,
+    "stl": true,
+    "fcstd": true,
+    "preview_png": true,
+    "stl_linear_deflection": 0.05,
+    "stl_angular_deflection": 0.1
+  }
+}

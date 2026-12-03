@@ -1,0 +1,76 @@
+{
+  "part_name": "clamp_fork_bracket",
+  "source_drawing": "drawings/clamp_fork_bracket.jpg",
+  "units": "mm",
+  "views_identified": [
+    "front",
+    "top",
+    "isometric"
+  ],
+  "parameters": {
+    "A": 56.0,
+    "B": 70.0,
+    "C": 80.0,
+    "D": 50.0
+  },
+  "bounding_box_mm": {
+    "length_x": 150.0,
+    "width_y": 56.0,
+    "height_z": 80.0
+  },
+  "datum_origin": {
+    "xy_reference": "main_cylinder_axis",
+    "z_zero": "main_cylinder_bottom_face"
+  },
+  "base_geometry": {
+    "type": "split_clamp_cylinder",
+    "inner_diameter": 45.0,
+    "outer_diameter": 56.0,
+    "height": 80.0,
+    "split_slot_width": 3.0,
+    "split_slot_side": "-X",
+    "split_slot_through_height": true
+  },
+  "features": [
+    {
+      "id": "left_clamping_lug",
+      "type": "extrude_xz",
+      "center_offset_x": -50.0,
+      "center_z_from_top": 30.0,
+      "outer_radius": 15.0,
+      "hole_diameter": 15.0,
+      "total_width_y": 22.0,
+      "split_by_slot_width": 3.0
+    },
+    {
+      "id": "right_fork_arm",
+      "type": "extrude_xy_with_u_slot",
+      "center_offset_x": 70.0,
+      "outer_radius": 15.0,
+      "tangent_to_main_od": 56.0,
+      "hole_diameter": 15.0,
+      "total_height_z": 40.0,
+      "centered_on_mid_height": true,
+      "slot_height_z": 20.0,
+      "slot_depth_from_right_tip": 45.0
+    },
+    {
+      "id": "top_rib",
+      "type": "extrude_xz",
+      "thickness_y": 6.0,
+      "top_offset_from_cylinder_top": 5.0,
+      "horizontal_span_from_cylinder_od": 25.0
+    }
+  ],
+  "assumptions_or_ambiguities": [
+    "Right fork arm (height 40 mm) and U-slot (height 20 mm) are centered at Z = C/2 = 40.0 mm.",
+    "Left 3 mm split slot runs through the full cylinder height C = 80.0 mm as shown in the isometric view."
+  ],
+  "export": {
+    "step": true,
+    "stl": true,
+    "fcstd": true,
+    "stl_linear_deflection": 0.05,
+    "stl_angular_deflection": 0.1
+  }
+}

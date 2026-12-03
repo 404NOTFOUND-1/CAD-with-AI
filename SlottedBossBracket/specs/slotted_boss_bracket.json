@@ -1,0 +1,80 @@
+{
+  "part_name": "slotted_boss_bracket",
+  "source_drawing": "drawings/slotted_boss_bracket.png",
+  "units": "mm",
+  "views_identified": [
+    "front_with_section_line_bb",
+    "section_bb_1_to_1",
+    "isometric"
+  ],
+  "parameters": {
+    "plate_thickness": 15.0,
+    "boss_height_above_plate": 20.0,
+    "main_center": [0.0, 0.0],
+    "main_outer_radius": 30.0,
+    "boss_diameter": 40.0,
+    "main_hole_diameter": 20.0,
+    "top_left_center": [-5.0, 40.0],
+    "top_left_outer_radius": 15.0,
+    "top_left_hole_diameter": 15.0,
+    "slot_left_center": [45.0, 40.0],
+    "slot_right_center": [85.0, 40.0],
+    "slot_width": 12.0,
+    "right_outer_radius": 15.0,
+    "concave_fillet_radius": 50.0
+  },
+  "bounding_box_mm": {
+    "length_x": 130.0,
+    "width_y": 85.0,
+    "height_z": 35.0
+  },
+  "datum_origin": {
+    "xy_reference": "main_boss_center",
+    "z_zero": "plate_bottom_face"
+  },
+  "base_geometry": {
+    "type": "extrude_profile",
+    "thickness_z": 15.0,
+    "concave_fillet_tangency": "tangent_to_Y25_and_main_R30"
+  },
+  "features": [
+    {
+      "id": "main_boss",
+      "type": "cylinder_pad",
+      "diameter": 40.0,
+      "height_above_plate": 20.0
+    },
+    {
+      "id": "main_bore",
+      "type": "hole",
+      "diameter": 20.0,
+      "depth": "through_all"
+    },
+    {
+      "id": "top_left_hole",
+      "type": "hole",
+      "diameter": 15.0,
+      "center": [-5.0, 40.0],
+      "depth": "through_plate"
+    },
+    {
+      "id": "right_stadium_slot",
+      "type": "slot",
+      "left_center": [45.0, 40.0],
+      "right_center": [85.0, 40.0],
+      "width": 12.0,
+      "depth": "through_plate"
+    }
+  ],
+  "assumptions_or_ambiguities": [
+    "R50 concave fillet transitions tangentially from horizontal bottom edge Y=25 to outer main circle R30.",
+    "Unmarked edges remain sharp without chamfers or fillets."
+  ],
+  "export": {
+    "step": true,
+    "stl": true,
+    "fcstd": true,
+    "stl_linear_deflection": 0.05,
+    "stl_angular_deflection": 0.1
+  }
+}

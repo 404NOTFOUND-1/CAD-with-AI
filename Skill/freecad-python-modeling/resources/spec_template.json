@@ -1,0 +1,74 @@
+{
+  "part_name": "example_part",
+  "source_drawing": "drawings/example_part.png",
+  "units": "mm",
+  "views_identified": [
+    "front",
+    "top",
+    "right",
+    "isometric"
+  ],
+  "parameters": {
+    "A": 52.0,
+    "B": 70.0,
+    "C": 80.0,
+    "D": 62.0
+  },
+  "bounding_box_mm": {
+    "length_x": 100.0,
+    "width_y": 60.0,
+    "height_z": 40.0
+  },
+  "datum_origin": {
+    "xy_reference": "main_axis_center",
+    "z_zero": "bottom_face"
+  },
+  "base_geometry": {
+    "type": "extrude",
+    "profile": "rectangle_or_circle",
+    "dimensions_mm": {
+      "length": 100.0,
+      "width": 60.0,
+      "thickness": 12.0
+    }
+  },
+  "features": [
+    {
+      "id": "feat_01",
+      "type": "hole",
+      "description": "Central through bore",
+      "diameter": 20.0,
+      "depth": "through_all",
+      "center": [0.0, 0.0, 0.0],
+      "axis": [0.0, 0.0, 1.0]
+    },
+    {
+      "id": "feat_02",
+      "type": "pattern",
+      "pattern_type": "polar",
+      "count": 4,
+      "pcd_diameter": 44.0,
+      "feature_ref": {
+        "type": "hole",
+        "diameter": 6.5,
+        "depth": "through_all"
+      }
+    },
+    {
+      "id": "feat_03",
+      "type": "fillet",
+      "radius": 2.0,
+      "edge_selection_rule": "outer_vertical_edges"
+    }
+  ],
+  "assumptions_or_ambiguities": [
+    "Unmarked fillets default to sharp edges unless noted by user."
+  ],
+  "export": {
+    "step": true,
+    "stl": true,
+    "fcstd": true,
+    "stl_linear_deflection": 0.05,
+    "stl_angular_deflection": 0.1
+  }
+}
