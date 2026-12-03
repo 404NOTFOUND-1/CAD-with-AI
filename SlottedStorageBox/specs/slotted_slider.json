@@ -1,0 +1,129 @@
+{
+  "part_name": "slotted_slider",
+  "source_drawing": "drawings/slider_reference.jpg",
+  "units": "mm",
+  "views_identified": [
+    "front",
+    "top_cross_section"
+  ],
+  "parameters": {
+    "plate_width": 40.0,
+    "plate_length": 105.0,
+    "base_thickness": 2.5,
+    "plate_corner_radius": 1.5,
+    "neck_width": 19.5,
+    "neck_height": 1.5,
+    "wing_width": 25.0,
+    "wing_thickness": 1.0,
+    "segmented_wings": true,
+    "rail_top_margin": 6.5,
+    "upper_wing_length": 29.0,
+    "wing_gap_length": 31.0,
+    "lower_wing_length": 29.0,
+    "wing_corner_radius": 2.0,
+    "solid_neck": false,
+    "hollow": {
+      "enabled": true,
+      "pocket_wall_thickness": 2.5,
+      "pocket_corner_radius": 2.0,
+      "through_window_enabled": true,
+      "through_window_width": 12.5,
+      "through_window_length": 40.0,
+      "through_window_corner_radius": 3.0
+    },
+    "m3_countersunk_holes": {
+      "enabled": true,
+      "hole_diameter": 3.4,
+      "countersink_diameter": 6.4,
+      "countersink_angle_deg": 90.0,
+      "positions_xy": [
+        [0.0, 30.0],
+        [0.0, -30.0]
+      ]
+    },
+    "include_screw_slots": false,
+    "slot_width": 3.5,
+    "slot_length": 11.5,
+    "slot_centers_from_top": [
+      22.0,
+      80.0
+    ]
+  },
+  "bounding_box_mm": {
+    "length_x": 40.0,
+    "width_y": 105.0,
+    "height_z": 5.0
+  },
+  "datum_origin": {
+    "xy_reference": "plate_center",
+    "z_zero": "bottom_back_face"
+  },
+  "base_geometry": {
+    "type": "extrude",
+    "profile": "rounded_rectangle",
+    "dimensions_mm": {
+      "width_x": 40.0,
+      "length_y": 105.0,
+      "thickness_z": 2.5,
+      "corner_radius": 1.5
+    }
+  },
+  "features": [
+    {
+      "id": "feat_01",
+      "type": "t_rail_neck",
+      "description": "Centered T-rail neck connecting base plate to locking wings",
+      "width_x": 19.5,
+      "length_y": 89.0,
+      "height_z": 1.5
+    },
+    {
+      "id": "feat_02",
+      "type": "t_rail_segmented_wings",
+      "description": "Upper and lower locking wings (2.75 mm overhang per side) with middle drop-in gap",
+      "wing_width_x": 25.0,
+      "wing_thickness_z": 1.0,
+      "upper_wing_length": 29.0,
+      "wing_gap_length": 31.0,
+      "lower_wing_length": 29.0,
+      "wing_corner_radius": 2.0
+    },
+    {
+      "id": "feat_03",
+      "type": "hollow_channel_and_through_window",
+      "description": "Recessed central pocket (14.5 x 84.0 x 2.5 mm) along T-rail plus central through-window (12.5 x 40.0 mm) to save material",
+      "pocket_width_x": 14.5,
+      "pocket_length_y": 84.0,
+      "pocket_depth_z": 2.5,
+      "through_window_width_x": 12.5,
+      "through_window_length_y": 40.0
+    },
+    {
+      "id": "feat_04",
+      "type": "m3_countersunk_holes",
+      "description": "Two M3 90-deg countersunk holes (60.0 mm pitch) opening into the recessed channel so screw heads stay flush below Z=5.0 mm",
+      "hole_diameter": 3.4,
+      "countersink_diameter": 6.4,
+      "countersink_angle_deg": 90.0,
+      "positions_xy": [
+        [0.0, 30.0],
+        [0.0, -30.0]
+      ]
+    }
+  ],
+  "assumptions_or_ambiguities": [
+    "base_thickness defaults to 2.5 mm (unannotated on drawing; gives 5.0 mm total height).",
+    "plate_corner_radius defaults to 1.5 mm and wing_corner_radius defaults to 2.0 mm.",
+    "segmented_wings=true (29.0 / 31.0 / 29.0 mm from 6.5 mm top margin) matches the photo's drop-in two-segment wing layout; set segmented_wings=false for a continuous full-length T-rail.",
+    "hollow.enabled=true cuts a 14.5 x 84.0 x 2.5 mm recessed channel (2.5 mm perimeter walls) and a 12.5 x 40.0 mm central through-window to save material while keeping mounting pads rigid.",
+    "m3_countersunk_holes.enabled=true adds two M3 clearance holes (Ø3.4 mm through, Ø6.4 mm x 90 deg countersink opening toward +Z at Z=2.5 mm) at Y=+30.0 and Y=-30.0 mm (60.0 mm pitch).",
+    "Nominal dimensions 19.5 mm (neck) and 25.0 mm (wing) are modeled directly as provided; subtract 0.3-0.4 mm if these represent female track inner dimensions rather than finished slider dimensions."
+  ],
+  "export": {
+    "step": true,
+    "stl": true,
+    "fcstd": true,
+    "stl_linear_deflection": 0.05,
+    "stl_angular_deflection": 0.1
+  }
+}
