@@ -1,0 +1,56 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.cache/
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+env/
+ENV/
+
+# FreeCAD 备份与临时文件（保留正式交付的 .FCStd / .step / .stl / .3mf）
+*.FCBak
+*.fcbak
+*.FCStd[0-9]
+*.FCStd[0-9][0-9]
+*.fcstd[0-9]
+*.fcstd[0-9][0-9]
+*.FCStd.*
+*.brep.tmp
+*.lock
+
+# Jupyter
+.ipynb_checkpoints/
+*/.ipynb_checkpoints/
+
+# IDE / 编辑器（保留仓库配置）
+.idea/
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+*.swp
+*.swo
+*~
+
+# 操作系统与临时文件
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+.DS_Store
+._*
+*.tmp
+*.temp
+*.bak
+*.log
+
+# 可选：若后续希望仓库仅保留源码和配置，不跟踪大体积 CAD 二进制导出文件，可取消以下注释
+# **/output/*.stl
+# **/output/*.step
+# **/output/*.FCStd
+# **/output/*.3mf
