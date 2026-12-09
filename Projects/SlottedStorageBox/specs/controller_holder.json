@@ -1,0 +1,61 @@
+{
+  "part_name": "controller_holder",
+  "units": "mm",
+  "parameters": {
+    "spine_width": 44.0,
+    "spine_height": 208.0,
+    "spine_thickness": 8.0,
+    "spine_corner_radius": 6.0,
+    "slider_interface": {
+      "slider_spec_path": "specs/slotted_slider.json",
+      "slider_center_z": 104.0,
+      "m3_hole_spacing": 60.0,
+      "fastener_type": "hex_nut",
+      "m3_clearance_diameter": 3.4,
+      "wall_behind_nut": 3.4,
+      "hex_nut_across_flats": 5.75,
+      "heat_set_diameter": 4.6,
+      "heat_set_depth": 6.0
+    },
+    "weight_cutout": {
+      "enabled": true,
+      "width": 16.0,
+      "height": 34.0,
+      "corner_radius": 6.0
+    },
+    "tiers": {
+      "tier_z_saddles": [30.0, 168.0],
+      "crossbar_outer_width": 70.0,
+      "crossbar_flare_z": 9.0,
+      "arm_width": 12.0,
+      "arm_thickness": 11.0,
+      "trough_depth": 40.0,
+      "lip_run_45": 14.0,
+      "tip_radius": 3.5,
+      "outer_elbow_radius": 6.0
+    }
+  },
+  "bounding_box_mm": {
+    "length_x": 70.0,
+    "width_y": 67.97,
+    "height_z": 208.0
+  },
+  "datum_origin": {
+    "x_reference": "spine_center",
+    "y_reference": "back_mounting_face",
+    "z_zero": "bottom_spine_edge"
+  },
+  "assumptions_or_ambiguities": [
+    "Dual-tier vertical saddle heights (30.0 and 168.0 mm; 138.0 mm pitch / 127.0 mm clear arm-to-arm opening) provide ~30 mm open air gap between two full-size game controllers (Xbox Series / PS5 DualSense / Switch Pro / 8BitDo).",
+    "Twin cradle arms per tier (12.0 mm wide at X = +/-29.0 mm, 46.0 mm inner gap, 70.0 mm outer span) support the controller grips without pressing L2/R2 triggers or blocking center USB/audio ports.",
+    "Centered 44.0 mm spine conceals the 40.0 x 105.0 mm slotted_slider at Z = 51.5..156.5 mm; coaxial M3 holes at Z = 74.0 and 134.0 mm (60.0 mm pitch) use 3.4 mm wall behind DIN 934 M3 hex nut pockets (5.75 mm AF), matching storage_box so 2 x M3x8 or M3x10 countersunk screws fit identically.",
+    "Designed for 100% support-free FDM printing flat on its back (Y=0 face down on print bed) with 45-degree upturned front lips."
+  ],
+  "export": {
+    "step": true,
+    "stl": true,
+    "fcstd": true,
+    "stl_linear_deflection": 0.05,
+    "stl_angular_deflection": 0.1
+  }
+}

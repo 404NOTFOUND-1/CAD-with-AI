@@ -1,0 +1,62 @@
+{
+  "part_name": "storage_box",
+  "units": "mm",
+  "parameters": {
+    "outer_width": 100.0,
+    "outer_depth": 75.0,
+    "back_height": 115.0,
+    "front_height": 75.0,
+    "wall_thickness": 2.8,
+    "bottom_thickness": 3.0,
+    "outer_corner_radius": 10.0,
+    "slider_interface": {
+      "slider_spec_path": "specs/slotted_slider.json",
+      "slider_center_z": 57.5,
+      "m3_hole_spacing": 60.0,
+      "pad_width": 24.0,
+      "pad_thickness": 3.2,
+      "pad_corner_radius": 2.0,
+      "pad_top_z": 100.0,
+      "fastener_type": "hex_nut",
+      "m3_clearance_diameter": 3.4,
+      "hex_nut_across_flats": 5.75,
+      "hex_nut_pocket_depth": 2.6,
+      "heat_set_diameter": 4.6,
+      "heat_set_depth": 5.0
+    },
+    "left_hooks": {
+      "enabled": true,
+      "y_center": 37.5,
+      "z0_positions": [24.0, 70.0],
+      "width_y": 10.0,
+      "reach_x": 18.0,
+      "tip_thickness": 5.0,
+      "outer_heel_radius": 4.0,
+      "lip_vertical_height": 4.0,
+      "tip_center_z_offset": 13.0
+    }
+  },
+  "bounding_box_mm": {
+    "length_x": 118.0,
+    "width_y": 75.0,
+    "height_z": 115.0
+  },
+  "datum_origin": {
+    "x_reference": "box_body_center",
+    "y_reference": "front_exterior_face",
+    "z_zero": "bottom_exterior_face"
+  },
+  "assumptions_or_ambiguities": [
+    "Box body outer dimensions default to 100.0 x 75.0 x 115.0 mm (front opening height 75.0 mm) to completely conceal the 40.0 x 105.0 mm slider behind the back wall.",
+    "Back wall includes an internal 24.0 x 3.2 mm vertical mounting spine from floor to Z=100.0 mm (total thickness 6.0 mm at M3 screws) with two DIN 934 M3 hex nut pockets (5.75 mm AF x 2.6 mm deep) coaxially aligned to the slider's 60.0 mm M3 hole pitch.",
+    "Two left-side hooks (10.0 mm wide, 18.0 mm reach, R6.5 mm saddle) are vertically placed at z0=24.0 mm and z0=70.0 mm with 45-deg underside gussets for 100% support-free FDM printing.",
+    "Recommended hardware: 2 x M3x8 or M3x10 countersunk machine screws + 2 x M3 hex nuts."
+  ],
+  "export": {
+    "step": true,
+    "stl": true,
+    "fcstd": true,
+    "stl_linear_deflection": 0.05,
+    "stl_angular_deflection": 0.1
+  }
+}
